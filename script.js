@@ -109,35 +109,6 @@ function updateGreetingMarquee() {
     el.textContent = salam;
 }
 
-function setDeviceMode(mode, btn) {
-    document.body.classList.remove("view-mode-hp", "view-mode-laptop");
-
-    if (mode === "hp") {
-        document.body.classList.add("view-mode-hp");
-    } else if (mode === "laptop") {
-        document.body.classList.add("view-mode-laptop");
-    }
-
-    document.querySelectorAll(".device-btn").forEach(b => b.classList.remove("active"));
-    if (btn) {
-        btn.classList.add("active");
-    } else {
-        document.getElementById(`mode-${mode}`)?.classList.add("active");
-    }
-
-    try {
-        localStorage.setItem("nihongogasuki_view_mode", mode);
-    } catch (e) {}
-}
-
-function initDeviceMode() {
-    let savedMode = "auto";
-    try {
-        savedMode = localStorage.getItem("nihongogasuki_view_mode") || "auto";
-    } catch (e) {}
-    setDeviceMode(savedMode);
-}
-
 function showFeature(featureId) {
     const targetId = featureId.toLowerCase();
     document.querySelectorAll('.feature-view').forEach(view => {
@@ -154,7 +125,6 @@ function showFeature(featureId) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    initDeviceMode();
     updateGreetingMarquee();
     switchKana('hiragana');
     if (typeof kjInitKanji === 'function') kjInitKanji();
