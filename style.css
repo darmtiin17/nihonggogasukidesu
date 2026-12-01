@@ -202,7 +202,7 @@ body {
     border-left: 4px solid var(--accent-blue);
     border-radius: 12px;
     padding: 10px 16px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     overflow: hidden;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
 }
@@ -265,61 +265,6 @@ body {
 @keyframes auraPulse {
     0% { transform: scale(0.9); opacity: 0.75; }
     100% { transform: scale(1.2); opacity: 1; }
-}
-
-/* FITUR UKURAN TAMPILAN HP & LAPTOP */
-.device-mode-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 10px 14px;
-    margin-bottom: 16px;
-}
-
-.device-mode-label {
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: var(--accent-blue);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.device-mode-btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.device-btn {
-    background: var(--card-bg);
-    color: #e2e8f0;
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.2s ease;
-}
-
-.device-btn:hover {
-    border-color: var(--accent-blue);
-    color: #ffffff;
-}
-
-.device-btn.active {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
-    color: #ffffff;
 }
 
 .hero-box {
@@ -1165,12 +1110,6 @@ body {
     color: var(--text-muted);
 }
 
-.profile-bio {
-    color: var(--text-muted);
-    font-size: 0.92rem;
-    margin-bottom: 16px;
-}
-
 .profile-tags {
     display: flex;
     justify-content: center;
@@ -1188,58 +1127,32 @@ body {
 }
 
 /* ==========================================
-   9. MODE HP / LAPTOP & RESPONSIF MOBILE
+   9. RESPONSIF OTOMATIS (HP, TABLET & LAPTOP)
    ========================================== */
-body.view-mode-hp .container {
-    max-width: 430px;
-    padding: 0 12px;
-}
-
-body.view-mode-hp .hero-box {
-    padding: 22px 14px;
-}
-
-body.view-mode-hp .hero-box h1 {
-    font-size: 1.35rem;
-}
-
-body.view-mode-hp .home-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-}
-
-body.view-mode-hp .home-card {
-    padding: 14px 10px;
-}
-
-body.view-mode-hp .kana-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-}
-
-body.view-mode-hp .fn-main-word {
-    font-size: 1.55rem;
-}
-
-body.view-mode-laptop .container {
-    max-width: 1200px;
-    padding: 0 24px;
-}
-
-body.view-mode-laptop .home-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 16px;
-}
-
-body.view-mode-laptop .hero-box h1 {
-    font-size: 2rem;
-}
-
 @media screen and (max-width: 768px) {
     .top-header {
         flex-direction: column;
-        align-items: center;
-        padding: 10px 14px;
+        align-items: stretch;
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .logo-ring {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand-title {
+        font-size: 0.98rem;
+    }
+
+    .brand-sub {
+        font-size: 0.65rem;
     }
 
     .main-nav {
@@ -1247,48 +1160,76 @@ body.view-mode-laptop .hero-box h1 {
         overflow-x: auto;
         flex-wrap: nowrap;
         justify-content: flex-start;
-        padding-bottom: 4px;
+        gap: 5px;
+        padding-bottom: 2px;
+        scrollbar-width: none;
     }
 
-    .fn-main-word {
-        font-size: 1.7rem;
+    .main-nav::-webkit-scrollbar {
+        display: none;
     }
 
-    .chat-bubble {
-        max-width: 92%;
+    .nav-item {
+        padding: 5px 10px;
+        font-size: 0.76rem;
+        border-radius: 7px;
+        gap: 5px;
+    }
+
+    .container {
+        margin: 12px auto 32px;
+        padding: 0 12px;
+    }
+
+    .goku-marquee-wrap {
+        padding: 7px 12px;
+        margin-bottom: 12px;
+        border-radius: 10px;
     }
 
     .runner-img {
-        width: 40px;
-        height: 40px;
+        width: 36px;
+        height: 36px;
     }
 
     .marquee-text {
-        font-size: 0.88rem;
+        font-size: 0.82rem;
     }
 
     .goku-run-stream {
         animation-duration: 9.5s;
     }
-}
-
-@media screen and (max-width: 600px) {
-    .container {
-        margin: 14px auto 36px;
-        padding: 0 12px;
-    }
 
     .hero-box {
-        padding: 22px 14px;
+        padding: 20px 14px;
         border-radius: 14px;
+        margin-bottom: 14px;
+    }
+
+    .hero-logo {
+        width: 68px;
+        height: 68px;
+        margin-bottom: 8px;
+    }
+
+    .jp-tag {
+        font-size: 0.78rem;
     }
 
     .hero-box h1 {
-        font-size: 1.35rem;
+        font-size: 1.28rem;
+        line-height: 1.3;
     }
 
     .hero-desc {
-        font-size: 0.86rem;
+        font-size: 0.83rem;
+        margin-bottom: 14px;
+    }
+
+    .hero-actions .fn-red-btn,
+    .hero-actions .fn-outline-btn {
+        padding: 6px 12px;
+        font-size: 0.78rem;
     }
 
     .home-grid {
@@ -1298,21 +1239,105 @@ body.view-mode-laptop .hero-box h1 {
 
     .home-card {
         padding: 14px 10px;
+        border-radius: 10px;
+    }
+
+    .home-icon {
+        font-size: 1.25rem;
+        margin-bottom: 6px;
+    }
+
+    .home-card h3 {
+        font-size: 0.92rem;
+    }
+
+    .home-card p {
+        font-size: 0.76rem;
+        line-height: 1.4;
+    }
+
+    .section-head h2,
+    .fn-main-title {
+        font-size: 1.35rem;
+    }
+
+    .section-head p {
+        font-size: 0.82rem;
     }
 
     .kana-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 8px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .kana-card {
+        padding: 10px 4px;
     }
 
     .kana-main {
-        font-size: 1.7rem;
+        font-size: 1.55rem;
+    }
+
+    .kana-romaji {
+        font-size: 0.76rem;
+    }
+
+    .fn-stage {
+        padding: 20px 12px;
+    }
+
+    .fn-main-word {
+        font-size: 1.55rem;
+    }
+
+    .fn-main-word span {
+        font-size: 0.95rem;
+    }
+
+    .fn-table {
+        min-width: 100%;
     }
 
     .fn-table th,
     .fn-table td {
-        padding: 8px 10px;
-        font-size: 0.84rem;
+        padding: 8px 6px;
+        font-size: 0.8rem;
+    }
+
+    .chat-bubble {
+        max-width: 92%;
+        padding: 10px 14px;
+    }
+
+    .chat-jp {
+        font-size: 0.92rem;
+    }
+
+    .chat-romaji,
+    .chat-id {
+        font-size: 0.8rem;
+    }
+
+    .kakkoii-profile {
+        padding: 18px 14px;
+    }
+
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+    }
+
+    .profile-name {
+        font-size: 1.15rem;
+    }
+
+    .bio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .site-footer {
+        padding: 12px;
+        font-size: 0.78rem;
     }
 }
 
