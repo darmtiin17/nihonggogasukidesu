@@ -1,247 +1,401 @@
-window.addEventListener("scroll", () => {
-    const bar = document.getElementById("scrollProgress");
-    if (!bar) return;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-    bar.style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
-});
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nihongogasuki</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="scrollProgress" class="scroll-progress"></div>
 
-const kanaData = {
-    hiragana: [
-        { char: "あ", romaji: "a" }, { char: "い", romaji: "i" }, { char: "う", romaji: "u" }, { char: "え", romaji: "e" }, { char: "お", romaji: "o" },
-        { char: "か", romaji: "ka" }, { char: "き", romaji: "ki" }, { char: "く", romaji: "ku" }, { char: "け", romaji: "ke" }, { char: "こ", romaji: "ko" },
-        { char: "さ", romaji: "sa" }, { char: "し", romaji: "shi" }, { char: "す", romaji: "su" }, { char: "せ", romaji: "se" }, { char: "そ", romaji: "so" },
-        { char: "た", romaji: "ta" }, { char: "ち", romaji: "chi" }, { char: "つ", romaji: "tsu" }, { char: "て", romaji: "te" }, { char: "と", romaji: "to" },
-        { char: "な", romaji: "na" }, { char: "に", romaji: "ni" }, { char: "ぬ", romaji: "nu" }, { char: "ね", romaji: "ne" }, { char: "の", romaji: "no" },
-        { char: "は", romaji: "ha" }, { char: "ひ", romaji: "hi" }, { char: "ふ", romaji: "fu" }, { char: "へ", romaji: "he" }, { char: "ほ", romaji: "ho" },
-        { char: "ま", romaji: "ma" }, { char: "み", romaji: "mi" }, { char: "む", romaji: "mu" }, { char: "め", romaji: "me" }, { char: "も", romaji: "mo" },
-        { char: "や", romaji: "ya" }, { char: "ゆ", romaji: "yu" }, { char: "よ", romaji: "yo" },
-        { char: "ら", romaji: "ra" }, { char: "り", romaji: "ri" }, { char: "る", romaji: "ru" }, { char: "れ", romaji: "re" }, { char: "ろ", romaji: "ro" },
-        { char: "わ", romaji: "wa" }, { char: "を", romaji: "wo" }, { char: "ん", romaji: "n" }
-    ],
-    katakana: [
-        { char: "ア", romaji: "a" }, { char: "イ", romaji: "i" }, { char: "ウ", romaji: "u" }, { char: "エ", romaji: "e" }, { char: "オ", romaji: "o" },
-        { char: "カ", romaji: "ka" }, { char: "キ", romaji: "ki" }, { char: "ク", romaji: "ku" }, { char: "ケ", romaji: "ke" }, { char: "コ", romaji: "ko" },
-        { char: "サ", romaji: "sa" }, { char: "シ", romaji: "shi" }, { char: "ス", romaji: "su" }, { char: "セ", romaji: "se" }, { char: "ソ", romaji: "so" },
-        { char: "タ", romaji: "ta" }, { char: "チ", romaji: "chi" }, { char: "ツ", romaji: "tsu" }, { char: "テ", romaji: "te" }, { char: "ト", romaji: "to" },
-        { char: "ナ", romaji: "na" }, { char: "ニ", romaji: "ni" }, { char: "ヌ", romaji: "nu" }, { char: "ネ", romaji: "ne" }, { char: "ノ", romaji: "no" },
-        { char: "ハ", romaji: "ha" }, { char: "ヒ", romaji: "hi" }, { char: "フ", romaji: "fu" }, { char: "ヘ", romaji: "he" }, { char: "ホ", romaji: "ho" },
-        { char: "マ", romaji: "ma" }, { char: "ミ", romaji: "mi" }, { char: "ム", romaji: "mu" }, { char: "メ", romaji: "me" }, { char: "モ", romaji: "mo" },
-        { char: "ヤ", romaji: "ya" }, { char: "ユ", romaji: "yu" }, { char: "ヨ", romaji: "yo" },
-        { char: "ラ", romaji: "ra" }, { char: "リ", romaji: "ri" }, { char: "ル", romaji: "ru" }, { char: "レ", romaji: "re" }, { char: "ロ", romaji: "ro" },
-        { char: "ワ", romaji: "wa" }, { char: "ヲ", romaji: "wo" }, { char: "ン", romaji: "n" }
-    ]
-};
-
-const kaiwaTopics = {
-    perkenalan: {
-        title: "Situasi: Perkenalan Diri (Jikoshoukai)",
-        dialogs: [
-            { sender: "A", name: "Tanaka", jp: "はじめまして。たなかです。よろしくおねがいします。", romaji: "Hajimemashite. Tanaka desu. Yoroshiku onegaishimasu.", id: "Salam kenal. Saya Tanaka. Mohon bantuannya." },
-            { sender: "B", name: "Haidar", jp: "はじめまして。ハイダルです。インドネシアからきました。", romaji: "Hajimemashite. Haidaru desu. Indoneshia kara kimashita.", id: "Salam kenal. Saya Haidar. Saya datang dari Indonesia." },
-            { sender: "A", name: "Tanaka", jp: "にほんごがじょうずですね。", romaji: "Nihongo ga jouzu desu ne.", id: "Bahasa Jepang Anda bagus ya." },
-            { sender: "B", name: "Haidar", jp: "いいえ、まだまだです。がんばります。", romaji: "Iie, mada mada desu. Ganbarimasu.", id: "Tidak kok, masih belajar. Saya akan berusaha." }
-        ]
-    },
-    kampus: {
-        title: "Situasi: Di Kampus",
-        dialogs: [
-            { sender: "A", name: "Haidar", jp: "すみません、きょうしつはどこですか？", romaji: "Sumimasen, kyoushitsu wa doko desu ka?", id: "Permisi, ruang kelasnya di mana ya?" },
-            { sender: "B", name: "Sato", jp: "あそこにみえますよ。さんかいです。", romaji: "Asoko ni miemasu yo. Sankai desu.", id: "Kelihatan di sana tuh. Di lantai tiga." },
-            { sender: "A", name: "Haidar", jp: "ありがとうございます。じゅぎょうは何時に始まりますか？", romaji: "Arigatou gozaimasu. Jugyou wa nanji ni hajimarimasu ka?", id: "Terima kasih. Kelasnya mulai jam berapa?" },
-            { sender: "B", name: "Sato", jp: "くじはんです。はやくいきましょう！", romaji: "Kuji han desu. Hayaku ikimashou!", id: "Jam setengah sembilan. Ayo cepat pergi!" }
-        ]
-    },
-    supermarket: {
-        title: "Situasi: Di Supermarket",
-        dialogs: [
-            { sender: "A", name: "Haidar", jp: "すみません、みずはどこにありますか？", romaji: "Sumimasen, mizu wa doko ni arimasu ka?", id: "Permisi, air mineral ada di mana?" },
-            { sender: "B", name: "Staf", jp: "あちらのコーナーにありますよ。", romaji: "Achira no koonaa ni arimasu yo.", id: "Ada di bagian sebelah sana." },
-            { sender: "A", name: "Haidar", jp: "これをふたつください。ふくろもお願いします。", romaji: "Kore o futatsu kudasai. Fukuro mo onegaishimasu.", id: "Minta ini dua. Kantong plastiknya juga tolong." },
-            { sender: "B", name: "Staf", jp: "はい、ぜんぶで三百円になります。", romaji: "Hai, zenbu de sanbyaku-en ni narimasu.", id: "Baik, semuanya jadi 300 yen." }
-        ]
-    },
-    restoran: {
-        title: "Situasi: Di Restoran",
-        dialogs: [
-            { sender: "A", name: "Pelayan", jp: "いらっしゃいませ。なんめいさまですか？", romaji: "Irasshaimase. Nanmei-sama desu ka?", id: "Selamat datang. Berapa orang?" },
-            { sender: "B", name: "Haidar", jp: "ひとりです。メニューをみせてもらえますか？", romaji: "Hitori desu. Menyuu o misete moraemasu ka?", id: "Sendiri. Boleh saya lihat menunya?" },
-            { sender: "A", name: "Pelayan", jp: "はい、どうぞ。おくわしいものはおきまりですか？", romaji: "Hai, douzo. Ochuumon wa okimari desu ka?", id: "Ini silakan. Sudah menentukan pesanannya?" },
-            { sender: "B", name: "Haidar", jp: "ラーメンをひとつください。あまりからくしないでください。", romaji: "Raamen o hitotsu kudasai. Amari karaku shinaide kudasai.", id: "Minta ramen satu porsi. Jangan terlalu pedas ya." }
-        ]
-    },
-    alamat: {
-        title: "Situasi: Menanyakan Alamat",
-        dialogs: [
-            { sender: "A", name: "Haidar", jp: "すみません、えきはちかいですか？", romaji: "Sumimasen, eki wa chikai desu ka?", id: "Permisi, stasiunnya dekat?" },
-            { sender: "B", name: "Warga", jp: "はい、あるいてごふんぐらいですよ。", romaji: "Hai, aruite gofun gurai desu yo.", id: "Ya, jalan kaki sekitar lima menit kok." },
-            { sender: "A", name: "Haidar", jp: "どうやっていきますか？", romaji: "Dou yatte ikimasu ka?", id: "Perginya lewat mana ya?" },
-            { sender: "B", name: "Warga", jp: "まっすぐいって、みぎにまがってください。", romaji: "Massugu itte, migi ni magatte kudasai.", id: "Jalan lurus saja, lalu belok ke kanan." }
-        ]
-    }
-};
-
-let currentKaiwaTopic = "perkenalan";
-
-const quizData = [
-    { question: "Apa arti dari kata '水 (みず / Mizu)'?", options: ["Api", "Batu", "Air", "Angin"], answer: 2 },
-    { question: "Aksara Hiragana dari bunyi 'KA' adalah...", options: ["き", "か", "く", "け"], answer: 1 },
-    { question: "Apa arti Kanji '人'?", options: ["Orang", "Besar", "Api", "Buku"], answer: 0 }
-];
-
-let currentQuizIndex = 0;
-
-function updateGreetingMarquee() {
-    const el = document.getElementById("greetingMarqueeText");
-    if (!el) return;
-
-    const hour = new Date().getHours();
-    let salam = "Konnichiwa! Selamat datang di nihongogasuki!";
-
-    if (hour >= 4 && hour < 11) {
-        salam = "Ohayou gozaimasu! Selamat datang di nihongogasuki!";
-    } else if (hour >= 11 && hour < 18) {
-        salam = "Konnichiwa! Selamat datang di nihongogasuki!";
-    } else {
-        salam = "Konbanwa! Selamat datang di nihongogasuki!";
-    }
-
-    el.textContent = salam;
-}
-
-function setDeviceMode(mode, btn) {
-    document.body.classList.remove("view-mode-hp", "view-mode-laptop");
-
-    if (mode === "hp") {
-        document.body.classList.add("view-mode-hp");
-    } else if (mode === "laptop") {
-        document.body.classList.add("view-mode-laptop");
-    }
-
-    document.querySelectorAll(".device-btn").forEach(b => b.classList.remove("active"));
-    if (btn) {
-        btn.classList.add("active");
-    } else {
-        document.getElementById(`mode-${mode}`)?.classList.add("active");
-    }
-
-    try {
-        localStorage.setItem("nihongogasuki_view_mode", mode);
-    } catch (e) {}
-}
-
-function initDeviceMode() {
-    let savedMode = "auto";
-    try {
-        savedMode = localStorage.getItem("nihongogasuki_view_mode") || "auto";
-    } catch (e) {}
-    setDeviceMode(savedMode);
-}
-
-function showFeature(featureId) {
-    const targetId = featureId.toLowerCase();
-    document.querySelectorAll('.feature-view').forEach(view => {
-        view.style.display = 'none';
-    });
-    const selected = document.getElementById('feature-' + targetId);
-    if (selected) selected.style.display = 'block';
-
-    document.querySelectorAll('.nav-item').forEach(item => {
-        item.classList.remove('active');
-    });
-    document.getElementById('nav-' + targetId)?.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    initDeviceMode();
-    updateGreetingMarquee();
-    switchKana('hiragana');
-    if (typeof kjInitKanji === 'function') kjInitKanji();
-    if (typeof fnInitKosakata === 'function') fnInitKosakata();
-    switchKaiwa('perkenalan');
-    loadQuiz();
-});
-
-function switchKana(type) {
-    const grid = document.getElementById('kanaGrid');
-    if (!grid) return;
-    document.getElementById('tab-hira')?.classList.toggle('active', type === 'hiragana');
-    document.getElementById('tab-kata')?.classList.toggle('active', type === 'katakana');
-    const data = kanaData[type] || [];
-    grid.innerHTML = data.map(item => `
-        <div class="kana-card">
-            <div class="kana-main">${item.char}</div>
-            <div class="kana-romaji">${item.romaji}</div>
+    <header class="top-header">
+        <div class="brand" onclick="showFeature('beranda')">
+            <div class="logo-ring">
+                <img src="Logo.png" alt="nihongogasuki" class="brand-img">
+            </div>
+            <div class="brand-text-wrap">
+                <span class="brand-title">nihongogasuki</span>
+                <small class="brand-sub">日本語 • 学習ノート</small>
+            </div>
         </div>
-    `).join('');
-}
 
-function switchKaiwa(topicKey, btn) {
-    if (!kaiwaTopics[topicKey]) return;
-    currentKaiwaTopic = topicKey;
+        <nav class="main-nav">
+            <button id="nav-beranda" class="nav-item active" onclick="showFeature('beranda')"><i class="fa-solid fa-house"></i> Beranda</button>
+            <button id="nav-kana" class="nav-item" onclick="showFeature('kana')"><i class="fa-solid fa-font"></i> Aksara</button>
+            <button id="nav-kanji" class="nav-item" onclick="showFeature('kanji')"><i class="fa-solid fa-torii-gate"></i> Kanji</button>
+            <button id="nav-kosakata" class="nav-item" onclick="showFeature('kosakata')"><i class="fa-solid fa-layer-group"></i> Kosakata</button>
+            <button id="nav-kaiwa" class="nav-item" onclick="showFeature('kaiwa')"><i class="fa-regular fa-comments"></i> Kaiwa</button>
+            <button id="nav-quiz" class="nav-item" onclick="showFeature('quiz')"><i class="fa-solid fa-circle-question"></i> Kuis</button>
+            <button id="nav-profil" class="nav-item" onclick="showFeature('profil')"><i class="fa-solid fa-user"></i> Profil</button>
+        </nav>
+    </header>
 
-    const btns = document.querySelectorAll('#kaiwaTabs .tab-btn');
-    if (btn) {
-        btns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-    } else {
-        const idx = Object.keys(kaiwaTopics).indexOf(topicKey);
-        btns.forEach((b, i) => b.classList.toggle('active', i === idx));
-    }
+    <main class="container">
+        <!-- BERANDA -->
+        <section id="feature-beranda" class="feature-view">
+            <!-- ANIMASI GOKU BERLARI BERSAMA KALIMAT KE KIRI -->
+            <div class="goku-marquee-wrap">
+                <div class="goku-run-stream">
+                    <div id="runnerAvatar" class="goku-runner" aria-hidden="true">
+                        <span class="goku-aura-badge">⚡</span>
+                        <img src="goku-running_2.webp" alt="Goku Berlari" class="runner-img">
+                    </div>
+                    <p id="greetingMarqueeText" class="marquee-text">
+                        Ohayou gozaimasu! Selamat datang di nihongogasuki!
+                    </p>
+                </div>
+            </div>
 
-    renderConversation();
-}
+            <div class="hero-box">
+                <img src="Logo.png" alt="nihongogasuki" class="hero-logo">
+                <p class="jp-tag">ようこそ • nihongogasuki</p>
+                <h1>Belajar Bahasa Jepang Jadi Lebih Praktis</h1>
+                <p class="hero-desc">Latihan kartu hafalan, tabel sembunyi-intip, aksara kana, kanji, percakapan, dan kuis dalam satu tempat.</p>
+                <div class="hero-actions">
+                    <button class="fn-red-btn" onclick="showFeature('kosakata')">Mulai Kosakata</button>
+                    <button class="fn-outline-btn" onclick="showFeature('kanji')">Latihan Kanji</button>
+                    <button class="fn-outline-btn" onclick="showFeature('profil')">Profil Pembuat</button>
+                </div>
+            </div>
 
-function renderConversation() {
-    const box = document.getElementById('conversationBox');
-    const note = document.getElementById('kaiwaSituationNote');
-    const topic = kaiwaTopics[currentKaiwaTopic];
-    if (!box || !topic) return;
+            <div class="home-grid">
+                <div class="home-card" onclick="showFeature('kana')">
+                    <i class="fa-solid fa-font home-icon"></i>
+                    <h3>Aksara</h3>
+                    <p>Hiragana &amp; Katakana dasar dengan romaji.</p>
+                </div>
+                <div class="home-card" onclick="showFeature('kanji')">
+                    <i class="fa-solid fa-torii-gate home-icon"></i>
+                    <h3>Kanji</h3>
+                    <p>Kartu &amp; tabel kanji JLPT, angka, dan waktu.</p>
+                </div>
+                <div class="home-card" onclick="showFeature('kosakata')">
+                    <i class="fa-solid fa-layer-group home-icon"></i>
+                    <h3>Kosakata</h3>
+                    <p>Review, kuis, esai, dan tabel interaktif.</p>
+                </div>
+                <div class="home-card" onclick="showFeature('kaiwa')">
+                    <i class="fa-regular fa-comments home-icon"></i>
+                    <h3>Kaiwa</h3>
+                    <p>Percakapan singkat sehari-hari.</p>
+                </div>
+                <div class="home-card" onclick="showFeature('quiz')">
+                    <i class="fa-solid fa-circle-question home-icon"></i>
+                    <h3>Kuis</h3>
+                    <p>Latihan pilihan ganda cepat.</p>
+                </div>
+            </div>
+        </section>
 
-    if (note) note.textContent = topic.title;
+        <!-- MODUL AKSARA (KANA) -->
+        <section id="feature-kana" class="feature-view" style="display:none;">
+            <div class="section-head">
+                <h2>Aksara Jepang</h2>
+                <p>Pilih Hiragana atau Katakana.</p>
+            </div>
+            <div class="tab-bar">
+                <button id="tab-hira" class="tab-btn active" onclick="switchKana('hiragana')">Hiragana</button>
+                <button id="tab-kata" class="tab-btn" onclick="switchKana('katakana')">Katakana</button>
+            </div>
+            <div id="kanaGrid" class="kana-grid"></div>
+        </section>
 
-    box.innerHTML = topic.dialogs.map(item => `
-        <div class="chat-bubble ${item.sender === 'A' ? 'chat-left' : 'chat-right'}">
-            <strong>${item.name}</strong>
-            <p class="chat-jp">${item.jp}</p>
-            <p class="chat-romaji">${item.romaji}</p>
-            <p class="chat-id">${item.id}</p>
-        </div>
-    `).join('');
-}
+        <!-- MODUL KANJI -->
+        <section id="feature-kanji" class="feature-view" style="display:none;">
+            <div class="fn-heading-wrap">
+                <h2 class="fn-main-title">nihongogasuki <small>Kanji</small></h2>
+                <div class="fn-mode-row">
+                    <label class="fn-chk-center"><input type="radio" name="kjMode" value="review" checked onchange="kjSwitchMode()"> Review</label>
+                    <label class="fn-chk-center"><input type="radio" name="kjMode" value="quiz" onchange="kjSwitchMode()"> Quiz</label>
+                    <label class="fn-chk-center"><input type="radio" name="kjMode" value="essay" onchange="kjSwitchMode()"> Essay</label>
+                </div>
+            </div>
 
-function loadQuiz() {
-    const q = quizData[currentQuizIndex];
-    const qTitle = document.getElementById('quizQuestion');
-    const qOptions = document.getElementById('quizOptions');
-    const feedback = document.getElementById('quizFeedback');
-    const nextBtn = document.getElementById('nextQuizBtn');
-    if (!qTitle || !q) return;
+            <div id="kjCatBar" class="fn-cat-bar">
+                <button class="fn-cat-btn active" data-cat="all" onclick="kjSelectCat('all', this)">All</button>
+                <button class="fn-cat-btn" data-cat="N5" onclick="kjSelectCat('N5', this)">N5</button>
+                <button class="fn-cat-btn" data-cat="N4" onclick="kjSelectCat('N4', this)">N4</button>
+                <button class="fn-cat-btn" data-cat="Angka" onclick="kjSelectCat('Angka', this)">Angka</button>
+                <button class="fn-cat-btn" data-cat="Waktu" onclick="kjSelectCat('Waktu', this)">Waktu</button>
+                <button class="fn-cat-btn fn-cat-arrow" onclick="kjNextCat()">→</button>
+            </div>
 
-    qTitle.textContent = `${currentQuizIndex + 1}. ${q.question}`;
-    feedback.textContent = '';
-    nextBtn.style.display = 'none';
-    qOptions.innerHTML = q.options.map((opt, idx) => `
-        <button class="quiz-opt-btn" onclick="checkAnswer(${idx})">${opt}</button>
-    `).join('');
-}
+            <div class="fn-stage">
+                <div id="kjMainWord" class="fn-main-word">人 <span>(Kun: ひと • On: ジン・ニン)</span></div>
+                <div id="kjSubMeaning" class="fn-sub-meaning">Orang</div>
 
-function checkAnswer(selectedIdx) {
-    const q = quizData[currentQuizIndex];
-    const feedback = document.getElementById('quizFeedback');
-    const nextBtn = document.getElementById('nextQuizBtn');
-    if (selectedIdx === q.answer) {
-        feedback.textContent = "Jawaban Benar!";
-        feedback.style.color = "#4ade80";
-    } else {
-        feedback.textContent = `Jawaban Salah! Jawaban benar: ${q.options[q.answer]}`;
-        feedback.style.color = "#f87171";
-    }
-    nextBtn.style.display = 'inline-block';
-}
+                <div id="kjQuizArea" class="fn-quiz-area" style="display:none;"></div>
+                <div id="kjEssayArea" class="fn-essay-area" style="display:none;">
+                    <input type="text" id="kjEssayInput" placeholder="Ketik jawaban...">
+                    <button class="fn-next-btn" onclick="kjCheckEssay()">Cek</button>
+                    <div id="kjEssayFeedback" class="fn-feedback"></div>
+                </div>
 
-function nextQuestion() {
-    currentQuizIndex = (currentQuizIndex + 1) % quizData.length;
-    loadQuiz();
-}
+                <button class="fn-next-btn" onclick="kjNextCard()">NEXT</button>
+                <label class="fn-chk-center" style="margin-top:6px;">
+                    <input type="checkbox" id="kjHideBacaChk" onchange="kjRenderStage()"> Sembunyikan Kunyomi &amp; Onyomi
+                </label>
+            </div>
+
+            <div class="fn-timer-bar">
+                <button id="btnKjReverse" class="fn-dark-btn" onclick="kjToggleSetting('reverse')">Reverse: OFF</button>
+                <button id="btnKjSpoiler" class="fn-dark-btn" onclick="kjToggleSetting('spoiler')">Spoiler: ON</button>
+                <label class="fn-switch-wrap">
+                    <span>Random</span>
+                    <input type="checkbox" id="kjRandomSelect">
+                    <span class="fn-slider"></span>
+                </label>
+            </div>
+
+            <div class="fn-table-controls">
+                <div class="fn-search-box">
+                    <input type="text" id="kjSearchInput" class="fn-search-input" placeholder="Cari kanji, kunyomi, onyomi, atau arti..." oninput="kjUpdateFilter()">
+                </div>
+
+                <div class="fn-mini-btn-row">
+                    <button id="btnKjHideJP" class="fn-outline-btn" onclick="kjToggleCol('jp')">Hide JP</button>
+                    <button id="btnKjHideID" class="fn-outline-btn" onclick="kjToggleCol('id')">Unhide ID</button>
+                    <button id="btnKjHideBacaCol" class="fn-outline-btn" onclick="kjToggleCol('baca')">Hide Baca</button>
+                    <button class="fn-outline-btn" onclick="kjShuffleTable()">Acak</button>
+                </div>
+
+                <div class="fn-page-jump-row">
+                    <span>Per hal:</span>
+                    <select id="kjWordsPerPage" class="fn-select" onchange="kjResetAndRenderTable()">
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                    </select>
+                    <span>Hal</span>
+                    <input type="number" id="kjPageInput" class="fn-page-num-input" value="1" min="1" onchange="kjJumpPage(this.value)">
+                    <span>/ <span id="kjTotalPages">1</span></span>
+                    <button class="fn-next-btn fn-sm-btn" onclick="kjChangePage(1)">Next →</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="fn-table">
+                    <thead>
+                        <tr>
+                            <th style="width:65px;">No</th>
+                            <th onclick="kjSortTable('jp')" style="cursor:pointer;">Kanji &amp; Bacaan ↕</th>
+                            <th onclick="kjSortTable('id')" style="cursor:pointer;">Arti ↕</th>
+                        </tr>
+                    </thead>
+                    <tbody id="kanji-tbody"></tbody>
+                </table>
+            </div>
+
+            <div class="fn-pagination">
+                <div id="kjPageNumbers" class="fn-page-nums"></div>
+            </div>
+        </section>
+
+        <!-- MODUL KOSAKATA -->
+        <section id="feature-kosakata" class="feature-view" style="display:none;">
+            <div class="fn-heading-wrap">
+                <h2 class="fn-main-title">nihongogasuki <small>Kosakata</small></h2>
+                <div class="fn-mode-row">
+                    <label class="fn-chk-center"><input type="radio" name="fnMode" value="review" checked onchange="fnSwitchMode()"> Review</label>
+                    <label class="fn-chk-center"><input type="radio" name="fnMode" value="quiz" onchange="fnSwitchMode()"> Quiz</label>
+                    <label class="fn-chk-center"><input type="radio" name="fnMode" value="essay" onchange="fnSwitchMode()"> Essay</label>
+                </div>
+            </div>
+
+            <div id="fnCatBar" class="fn-cat-bar">
+                <button class="fn-cat-btn active" data-cat="all" onclick="fnSelectCat('all', this)">All</button>
+                <button class="fn-cat-btn" data-cat="Kerja" onclick="fnSelectCat('Kerja', this)">Kerja</button>
+                <button class="fn-cat-btn" data-cat="Benda" onclick="fnSelectCat('Benda', this)">Benda</button>
+                <button class="fn-cat-btn" data-cat="Salam" onclick="fnSelectCat('Salam', this)">Salam</button>
+                <button class="fn-cat-btn" data-cat="Angka" onclick="fnSelectCat('Angka', this)">Angka</button>
+                <button class="fn-cat-btn" data-cat="Hitung" onclick="fnSelectCat('Hitung', this)">Hitung</button>
+                <button class="fn-cat-btn" data-cat="Hari" onclick="fnSelectCat('Hari', this)">Hari</button>
+                <button class="fn-cat-btn" data-cat="Sifat" onclick="fnSelectCat('Sifat', this)">Sifat</button>
+                <button class="fn-cat-btn fn-cat-arrow" onclick="fnNextCat()">→</button>
+            </div>
+
+            <div class="fn-stage">
+                <div id="fnMainWord" class="fn-main-word">食べる <span>(たべる)</span></div>
+                <div id="fnSubMeaning" class="fn-sub-meaning">Makan</div>
+
+                <div id="fnQuizArea" class="fn-quiz-area" style="display:none;"></div>
+                <div id="fnEssayArea" class="fn-essay-area" style="display:none;">
+                    <input type="text" id="fnEssayInput" placeholder="Ketik jawaban...">
+                    <button class="fn-next-btn" onclick="fnCheckEssay()">Cek</button>
+                    <div id="fnEssayFeedback" class="fn-feedback"></div>
+                </div>
+
+                <button class="fn-next-btn" onclick="fnNextCard()">NEXT</button>
+                <label class="fn-chk-center" style="margin-top:6px;">
+                    <input type="checkbox" id="fnHideHiraChk" onchange="fnRenderStage()"> Sembunyikan Hiragana
+                </label>
+            </div>
+
+            <div class="fn-timer-bar">
+                <button id="btnFnReverse" class="fn-dark-btn" onclick="fnToggleSetting('reverse')">Reverse: OFF</button>
+                <button id="btnFnSpoiler" class="fn-dark-btn" onclick="fnToggleSetting('spoiler')">Spoiler: ON</button>
+                <label class="fn-switch-wrap">
+                    <span>Random</span>
+                    <input type="checkbox" id="fnRandomSelect">
+                    <span class="fn-slider"></span>
+                </label>
+            </div>
+
+            <div class="fn-table-controls">
+                <div class="fn-search-box">
+                    <input type="text" id="searchInput" class="fn-search-input" placeholder="Cari kosakata atau arti..." oninput="fnUpdateFilter()">
+                </div>
+
+                <div class="fn-mini-btn-row">
+                    <button id="btnHideJP" class="fn-outline-btn" onclick="fnToggleCol('jp')">Hide JP</button>
+                    <button id="btnHideID" class="fn-outline-btn" onclick="fnToggleCol('id')">Unhide ID</button>
+                    <button id="btnHideHiraCol" class="fn-outline-btn" onclick="fnToggleCol('hira')">Hide Hira</button>
+                    <button class="fn-outline-btn" onclick="fnShuffleTable()">Acak</button>
+                </div>
+
+                <div class="fn-page-jump-row">
+                    <span>Per hal:</span>
+                    <select id="wordsPerPage" class="fn-select" onchange="fnResetAndRenderTable()">
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                    </select>
+                    <span>Hal</span>
+                    <input type="number" id="fnPageInput" class="fn-page-num-input" value="1" min="1" onchange="fnJumpPage(this.value)">
+                    <span>/ <span id="fnTotalPages">1</span></span>
+                    <button class="fn-next-btn fn-sm-btn" onclick="fnChangePage(1)">Next →</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="fn-table">
+                    <thead>
+                        <tr>
+                            <th style="width:65px;">No</th>
+                            <th onclick="fnSortTable('jp')" style="cursor:pointer;">Jepang ↕</th>
+                            <th onclick="fnSortTable('id')" style="cursor:pointer;">Arti ↕</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vocab-tbody"></tbody>
+                </table>
+            </div>
+
+            <div class="fn-pagination">
+                <div id="fnPageNumbers" class="fn-page-nums"></div>
+            </div>
+        </section>
+
+        <!-- MODUL PERCAKAPAN (KAIWA) -->
+        <section id="feature-kaiwa" class="feature-view" style="display:none;">
+            <div class="section-head">
+                <h2>Percakapan (Kaiwa)</h2>
+                <p>Pilih situasi percakapan sehari-hari untuk latihan membaca dan memahami dialog.</p>
+            </div>
+            <div id="kaiwaTabs" class="tab-bar">
+                <button class="tab-btn active" onclick="switchKaiwa('perkenalan', this)">Perkenalan</button>
+                <button class="tab-btn" onclick="switchKaiwa('kampus', this)">Di Kampus</button>
+                <button class="tab-btn" onclick="switchKaiwa('supermarket', this)">Di Supermarket</button>
+                <button class="tab-btn" onclick="switchKaiwa('restoran', this)">Di Restoran</button>
+                <button class="tab-btn" onclick="switchKaiwa('alamat', this)">Nanya Alamat</button>
+            </div>
+            <div id="kaiwaSituationNote" class="kaiwa-note"></div>
+            <div id="conversationBox" class="chat-box"></div>
+        </section>
+
+        <!-- MODUL KUIS -->
+        <section id="feature-quiz" class="feature-view" style="display:none;">
+            <div class="section-head">
+                <h2>Kuis Interaktif</h2>
+                <p>Uji pemahaman aksara dan kosakata.</p>
+            </div>
+            <div class="quiz-card">
+                <h3 id="quizQuestion">Memuat soal...</h3>
+                <div id="quizOptions" class="quiz-options"></div>
+                <div id="quizFeedback" class="fn-feedback"></div>
+                <button id="nextQuizBtn" class="fn-action-btn" style="display:none;" onclick="nextQuestion()">Soal Berikutnya →</button>
+            </div>
+        </section>
+
+        <!-- PROFIL PEMBUAT -->
+        <section id="feature-profil" class="feature-view" style="display:none;">
+            <div class="section-head">
+                <span class="tag-badge">CREATOR DOSSIER • 制作者プロフィール</span>
+                <h2>Profil Pembuat</h2>
+                <p>Lembar karakter pengembang <strong>nihongogasuki</strong> — perpaduan logika kode, semangat latihan, dan kecintaan pada budaya Jepang.</p>
+            </div>
+
+            <div class="profile-card kakkoii-profile">
+                <div class="profile-top-banner">
+                    <span class="rank-pill">RANK: NIHONGO SEEKER × CODE CRAFT</span>
+                    <span class="kanji-seal">魂 • 挑戦</span>
+                </div>
+
+                <div class="profile-avatar-wrap">
+                    <img src="potoguel.jpg" alt="Muhammad Haidar Matin" class="profile-avatar">
+                    <span class="avatar-status">格好いい • KAKKOII</span>
+                </div>
+
+                <h3 class="profile-name">Muhammad Haidar Matin</h3>
+                <p class="profile-jp">ハイダル マルテいん • @Darmtiin</p>
+                <p class="profile-motto">
+                    “Terus melangkah ke depan—satu kosakata, satu kanji, dan satu baris kode setiap hari.”
+                </p>
+
+                <div class="bio-grid">
+                    <div class="bio-item">
+                        <span class="bio-label">Identitas / 名前</span>
+                        <p>Muhammad Haidar Matin — pemuda berjiwa tenang, konsisten, dan punya rasa ingin tahu tinggi terhadap seni serta budaya Jepang.</p>
+                    </div>
+                    <div class="bio-item">
+                        <span class="bio-label">Jalur Akademik / 学歴</span>
+                        <p>Teknik Informatika, Universitas Nusa Putra (2022–2026 • NIM 20220040152), setelah sebelumnya menempuh pendidikan di MA Assalam.</p>
+                    </div>
+                    <div class="bio-item">
+                        <span class="bio-label">Dunia Jepang / 日本文化</span>
+                        <p>Jatuh hati pada bahasa Jepang (kana, kanji, bunpou), estetik visual anime &amp; manga, serta filosofi disiplin dan perbaikan diri (<em>kaizen</em>).</p>
+                    </div>
+                    <div class="bio-item">
+                        <span class="bio-label">Gaya &amp; Energi / スタイル</span>
+                        <p><em>Kakkoii</em> dengan cara yang membumi: memadukan latihan rutin, desain visual, dan eksplorasi teknologi menjadi karya nyata seperti <strong>nihongogasuki</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-chip">
+                        <strong>Nihongo Quest</strong>
+                        <span>Kosakata • Kanji • Kaiwa</span>
+                    </div>
+                    <div class="stat-chip">
+                        <strong>Visual &amp; UI</strong>
+                        <span>Poster • Edit • Web</span>
+                    </div>
+                    <div class="stat-chip">
+                        <strong>Mindset</strong>
+                        <span>Konsisten • Pantang Mundur</span>
+                    </div>
+                </div>
+
+                <div class="profile-tags">
+                    <span class="tag-badge">#KakkoiiMindset</span>
+                    <span class="tag-badge">#NihongoBunka</span>
+                    <span class="tag-badge">#NusaPutraTI</span>
+                    <span class="tag-badge">#nihongogasuki</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>nihongogasuki • Dibuat oleh Muhammad Haidar Matin</p>
+    </footer>
+
+    <script src="kosakata.js"></script>
+    <script src="kanji.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
